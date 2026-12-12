@@ -1,8 +1,16 @@
-# ApexMetrics — Fórmula 1 através dos dados
+# ApexMetrics
 
-Aplicação full stack para explorar classificações, equipes, circuitos e a evolução do campeonato de Fórmula 1. Construída com **Angular, TypeScript e Node.js/Express**, integra uma API própria às fontes externas **Jolpica F1 e OpenF1**.
+Explore classificações, equipes, circuitos e evolução do campeonato de Fórmula 1. Angular e Express conectam uma API própria às fontes Jolpica F1 e OpenF1.
 
-Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, organização do código, tratamento de falhas e testes automatizados.
+**Estado:** projeto de portfólio publicado; sem telemetria ao vivo.
+
+[**Demonstração**](https://fullstack-formula1.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+
+![Apresentação de ApexMetrics em dispositivos](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-devices.webp)
+
+## O projeto
+
+Reúne dados esportivos em uma interface de consulta, com normalização das respostas e tratamento de falhas parciais. Projeto independente, sem afiliação à Formula 1, equipes ou pilotos.
 
 ## Demonstração
 
@@ -22,7 +30,7 @@ Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, o
 - **Personalização:** favoritos, fonte, contraste e fuso horário, salvos no navegador.
 - **Navegação:** layout para celular, perfis compartilháveis pela URL e suporte ao teclado.
 
-## Tecnologias e fontes de dados
+## Tecnologias e decisões
 
 | Tecnologia ou fonte       | Responsabilidade                                                      |
 | ------------------------- | --------------------------------------------------------------------- |
@@ -37,6 +45,28 @@ Projeto de portfólio de **Cauã Rodolpho**, com foco em integração de APIs, o
 | Vercel                    | Frontend estático e API Node no mesmo domínio.                        |
 
 Jolpica e OpenF1 são fontes independentes, não APIs oficiais da Formula 1. Imagens dos carros, logos e traçados são arquivos estáticos; nossa API fornece suas URLs. Os gráficos são calculados a partir dos resultados recebidos.
+
+## Decisões técnicas
+
+### Análises de pilotos
+
+Na página de estatísticas, escolha quaisquer dois pilotos com resultados publicados na mesma temporada. A comparação mostra a classificação disponível e os pontos calculados pelos resultados separadamente, além de vitórias, pódios de GPs e evolução de pontos. O botão de troca inverte o duelo; o mesmo piloto não pode ocupar os dois lados.
+
+O ranking recente soma os pontos dos últimos cinco GPs publicados e das sprints correspondentes. A distância para o líder usa o maior acumulado dos resultados **em cada etapa**, incluindo empates; zero indica liderança. As telas explicam a diferença entre pontos calculados e ajustes exclusivos do campeonato.
+
+A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&driverA=max_verstappen&driverB=leclerc`. As outras análises usam `analysis=recent` e `analysis=gap`. As novas análises carregam independentemente do resumo de estatísticas; dados ausentes são indicados na interface.
+
+### Organização e integração
+
+- **Backend intermediário:** reúne as fontes, transforma as respostas e mantém o Angular separado das particularidades dos provedores.
+- **Clientes HTTP separados:** Jolpica e OpenF1 possuem regras próprias de consulta e validação. Fotos indisponíveis não bloqueiam a classificação.
+- **Validação em execução:** os campos externos consumidos são verificados antes do mapeamento; tipos TypeScript não substituem essa etapa.
+- **Cache e deduplicação:** reduzem chamadas repetidas. Consultas concorrentes ao mesmo recurso podem compartilhar a requisição em andamento.
+- **Carregamento independente:** equipes e circuitos preservam os dados carregados quando a outra consulta falha; a nova tentativa busca o recurso pendente.
+- **Catálogo por temporada:** dados editoriais ficam em arquivos tipados. Um ano sem cadastro retorna 404, sem reaproveitar silenciosamente informações de outra temporada.
+- **Deploy na mesma origem:** a Vercel serve o Angular e encaminha `/api/v1` à função Express. O navegador não depende de um endereço localhost em produção.
+
+O deploy está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md).
 
 ## Arquitetura
 
@@ -113,7 +143,7 @@ npm run dev
 
 Não é necessária chave de API para as consultas utilizadas. Arquivos `.env` não devem ser enviados ao Git. Se mudar a porta local da API, ajuste também `Frontend/proxy.conf.json`.
 
-## Testes e qualidade
+## Validação
 
 Execute os comandos abaixo a partir da raiz:
 
@@ -134,29 +164,7 @@ npm run format:check
 
 Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica formatação, builds e testes. Os testes cobrem, entre outros casos, respostas externas inválidas, falhas parciais, concorrência, pontos das sprints e seleção do catálogo por temporada. Eles não substituem a revisão no navegador ou a verificação em produção.
 
-## Decisões técnicas
-
-### Análises de pilotos
-
-Na página de estatísticas, escolha quaisquer dois pilotos com resultados publicados na mesma temporada. A comparação mostra a classificação disponível e os pontos calculados pelos resultados separadamente, além de vitórias, pódios de GPs e evolução de pontos. O botão de troca inverte o duelo; o mesmo piloto não pode ocupar os dois lados.
-
-O ranking recente soma os pontos dos últimos cinco GPs publicados e das sprints correspondentes. A distância para o líder usa o maior acumulado dos resultados **em cada etapa**, incluindo empates; zero indica liderança. As telas explicam a diferença entre pontos calculados e ajustes exclusivos do campeonato.
-
-A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&driverA=max_verstappen&driverB=leclerc`. As outras análises usam `analysis=recent` e `analysis=gap`. As novas análises carregam independentemente do resumo de estatísticas; dados ausentes são indicados na interface.
-
-### Organização e integração
-
-- **Backend intermediário:** reúne as fontes, transforma as respostas e mantém o Angular separado das particularidades dos provedores.
-- **Clientes HTTP separados:** Jolpica e OpenF1 possuem regras próprias de consulta e validação. Fotos indisponíveis não bloqueiam a classificação.
-- **Validação em execução:** os campos externos consumidos são verificados antes do mapeamento; tipos TypeScript não substituem essa etapa.
-- **Cache e deduplicação:** reduzem chamadas repetidas. Consultas concorrentes ao mesmo recurso podem compartilhar a requisição em andamento.
-- **Carregamento independente:** equipes e circuitos preservam os dados carregados quando a outra consulta falha; a nova tentativa busca o recurso pendente.
-- **Catálogo por temporada:** dados editoriais ficam em arquivos tipados. Um ano sem cadastro retorna 404, sem reaproveitar silenciosamente informações de outra temporada.
-- **Deploy na mesma origem:** a Vercel serve o Angular e encaminha `/api/v1` à função Express. O navegador não depende de um endereço localhost em produção.
-
-O deploy está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md).
-
-## Limitações conhecidas
+## Limites atuais
 
 - A atualização e a disponibilidade dos dados dependem das fontes externas. Não há transmissão nem telemetria ao vivo.
 - O cache é em memória por instância: pode desaparecer em reinícios e não é compartilhado entre instâncias da Vercel.
@@ -166,7 +174,17 @@ O deploy está definido em `vercel.json`, com importação pela raiz do reposit�
 - A versão Vercel renderiza as páginas no cliente. Ainda não existe uma suíte completa de testes de ponta a ponta nem uma auditoria formal de acessibilidade.
 - O build possui um aviso de tamanho do CSS da landing, abaixo do limite que impede a compilação.
 
-## Autor, contato e créditos
+## Minha contribuição e aprendizados
+
+Desenvolvimento de integração Full Stack com catálogo por temporada, clientes de fontes externas, contratos normalizados e análises de resultados. As decisões acima documentam os compromissos da implementação. IA foi utilizada como apoio ao desenvolvimento e à revisão, incluindo testes e integração de APIs.
+
+## Próximos passos
+
+- [ ] Evoluir testes de ponta a ponta e a avaliação de acessibilidade.
+- [ ] Rever catálogo e assets ao suportar novas temporadas.
+- [ ] Avaliar cache compartilhado conforme as necessidades de operação.
+
+## Créditos e fontes
 
 Desenvolvido por **Cauã Rodolpho**.
 
@@ -179,3 +197,11 @@ Ferramentas de IA foram utilizadas como apoio ao desenvolvimento e à revisão d
 Dados fornecidos por [Jolpica F1](https://github.com/jolpica/jolpica-f1) e [OpenF1](https://openf1.org/). As fontes das imagens e dos traçados estão registradas em [ASSETS.md](ASSETS.md) e nos manifests de `Frontend/public`.
 
 Projeto independente de portfólio, sem afiliação à Formula 1, equipes ou pilotos. Marcas e imagens pertencem aos respectivos titulares; a indicação de origem não concede uma licença de redistribuição.
+
+## Autor e uso
+
+**Cauã Rodolpho** · Desenvolvedor Front-End
+
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+
+Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
