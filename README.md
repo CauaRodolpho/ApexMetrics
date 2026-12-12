@@ -16,9 +16,6 @@ Reúne dados esportivos em uma interface de consulta, com normalização das res
 
 **[Acessar o projeto na Vercel](https://fullstack-formula1.vercel.app/)** · [Explorar o painel](https://fullstack-formula1.vercel.app/dashboard)
 
-![Landing page do ApexMetrics com apresentação e prévia do painel](docs/screenshots/landing-desktop.jpg)
-
-[Ver capturas das páginas em desktop e celular](docs/screenshots/README.md).
 
 ## Funcionalidades
 
@@ -197,6 +194,20 @@ Ferramentas de IA foram utilizadas como apoio ao desenvolvimento e à revisão d
 Dados fornecidos por [Jolpica F1](https://github.com/jolpica/jolpica-f1) e [OpenF1](https://openf1.org/). As fontes das imagens e dos traçados estão registradas em [ASSETS.md](ASSETS.md) e nos manifests de `Frontend/public`.
 
 Projeto independente de portfólio, sem afiliação à Formula 1, equipes ou pilotos. Marcas e imagens pertencem aos respectivos titulares; a indicação de origem não concede uma licença de redistribuição.
+
+## Capturas complementares
+
+### Notebook
+
+![Notebook](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-notebook.webp)
+
+### Tablet
+
+![Tablet](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-tablet.webp)
+
+### Celular
+
+![Celular](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-phone.webp)
 
 ## Autor e uso
 
