@@ -57,4 +57,27 @@ describe('Settings page', () => {
     expect(fixture.componentInstance.saveError()).toBe(true);
     expect(fixture.componentInstance.statusMessage()).toContain('Não foi possível salvar');
   });
+
+  it('migrates a saved team alias and does not offer a duplicate option', async () => {
+    localStorage.setItem(
+      PREFERENCES_STORAGE_KEY,
+      JSON.stringify({ favoriteTeam: 'Red Bull Racing' }),
+    );
+    vi.spyOn(TestBed.inject(F1Service), 'getConstructors').mockReturnValue(
+      of([{ teamId: 'red_bull', name: 'Red Bull' } as never]),
+    );
+    const fixture = TestBed.createComponent(Settings);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.favoriteTeam()).toBe('Red Bull');
+    const select = fixture.nativeElement.querySelector('#favorite-team') as HTMLSelectElement;
+    expect(Array.from(select.options).filter((option) => option.value === 'Red Bull')).toHaveLength(
+      1,
+    );
+    fixture.componentInstance.saveSettings(new Event('submit'));
+    expect(JSON.parse(localStorage.getItem(PREFERENCES_STORAGE_KEY)!).favoriteTeam).toBe(
+      'Red Bull',
+    );
+  });
 });

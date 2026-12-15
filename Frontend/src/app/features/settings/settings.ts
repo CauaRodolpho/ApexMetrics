@@ -5,6 +5,7 @@ import { forkJoin, timeout } from 'rxjs';
 import { ConstructorStanding, DriverStanding } from '../../core/models/f1.model';
 import { API_URL } from '../../core/services/api-config';
 import { F1Service } from '../../core/services/f1.service';
+import { normalizeTeamPreference } from '../../core/services/team-preference';
 import {
   applyDisplayPreferences,
   readStoredPreferences,
@@ -25,12 +26,12 @@ export class Settings implements OnInit {
   private readonly apiUrl = inject(API_URL);
   private messageTimer: ReturnType<typeof setTimeout> | null = null;
 
-  readonly userName = signal('Cauã Rodolpho');
-  readonly userRole = signal('Developer');
+  readonly userName = signal('Visitante');
+  readonly userRole = signal('Perfil local');
   readonly fontSize = signal(100);
   readonly colorContrast = signal(65);
   readonly timeZone = signal<'America/Sao_Paulo' | 'UTC'>('America/Sao_Paulo');
-  readonly favoriteTeam = signal('Red Bull Racing');
+  readonly favoriteTeam = signal('Red Bull');
   readonly favoriteDriver = signal('Max Verstappen');
   readonly teams = signal<ConstructorStanding[]>([]);
   readonly drivers = signal<DriverStanding[]>([]);
@@ -49,7 +50,9 @@ export class Settings implements OnInit {
       this.fontSize.set(preferences.fontSize ?? 100);
       this.colorContrast.set(preferences.colorContrast ?? 65);
       this.timeZone.set(preferences.timeZone ?? 'America/Sao_Paulo');
-      this.favoriteTeam.set(preferences.favoriteTeam || this.favoriteTeam());
+      this.favoriteTeam.set(
+        normalizeTeamPreference(preferences.favoriteTeam || this.favoriteTeam(), this.teams()),
+      );
       this.favoriteDriver.set(preferences.favoriteDriver || this.favoriteDriver());
     });
     this.destroyRef.onDestroy(() => {
@@ -70,6 +73,7 @@ export class Settings implements OnInit {
       .subscribe({
         next: ({ teams, drivers }) => {
           this.teams.set(teams);
+          this.favoriteTeam.set(normalizeTeamPreference(this.favoriteTeam(), teams));
           this.drivers.set(drivers);
         },
         error: () => this.optionsError.set(true),
@@ -109,7 +113,7 @@ export class Settings implements OnInit {
       fontSize: this.fontSize(),
       colorContrast: this.colorContrast(),
       timeZone: this.timeZone(),
-      favoriteTeam: this.favoriteTeam(),
+      favoriteTeam: normalizeTeamPreference(this.favoriteTeam(), this.teams()),
       favoriteDriver: this.favoriteDriver(),
     };
 

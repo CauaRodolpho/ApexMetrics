@@ -3,7 +3,7 @@ import {
   PREFERENCES_CHANGED_EVENT,
   readStoredPreferences,
 } from '../../../core/services/preferences-storage';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideChevronLeft,
@@ -36,9 +36,13 @@ import {
 })
 export class Sidebar {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  get skipHref(): string {
+    return this.router.url.split('#')[0] + '#main-content';
+  }
 
-  readonly userName = signal('Cauã Rodolpho');
-  readonly userRole = signal('Developer');
+  readonly userName = signal('Visitante');
+  readonly userRole = signal('Perfil local');
   isCollapsed = false;
 
   constructor() {
@@ -65,7 +69,7 @@ export class Sidebar {
   private loadProfile(): void {
     const preferences = readStoredPreferences();
 
-    this.userName.set(preferences.userName || 'Cauã Rodolpho');
-    this.userRole.set(preferences.userRole || 'Developer');
+    this.userName.set(preferences.userName || 'Visitante');
+    this.userRole.set(preferences.userRole || 'Perfil local');
   }
 }

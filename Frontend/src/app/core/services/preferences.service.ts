@@ -6,7 +6,7 @@ export class PreferencesService {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly value = signal({
-    favoriteTeam: 'Red Bull Racing',
+    favoriteTeam: 'Red Bull',
     favoriteDriver: 'Max Verstappen',
     timeZone: 'America/Sao_Paulo',
   });
@@ -27,7 +27,10 @@ export class PreferencesService {
     const preferences = readStoredPreferences();
 
     this.value.set({
-      favoriteTeam: preferences.favoriteTeam || 'Red Bull Racing',
+      favoriteTeam:
+        preferences.favoriteTeam === 'Red Bull Racing'
+          ? 'Red Bull'
+          : preferences.favoriteTeam || 'Red Bull',
       favoriteDriver: preferences.favoriteDriver || 'Max Verstappen',
       timeZone: preferences.timeZone || 'America/Sao_Paulo',
     });

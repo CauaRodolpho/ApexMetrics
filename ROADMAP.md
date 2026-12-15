@@ -1,6 +1,6 @@
 # Roadmap — ApexMetrics
 
-**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** planejado; documentação não equivale à implementação.
+**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
 [Aplicação na Vercel](https://fullstack-formula1.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
 
@@ -78,3 +78,13 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 `npm --prefix Backend test`, `npm --prefix Frontend test -- --watch=false`, `npm run test:vercel`, `npm run build:vercel` e `npm run format:check`; instalar dependências de cada camada antes.
 
 Os comandos foram conferidos nos manifests. Esta rodada documental não executou novamente builds e suítes de todas as aplicações.
+
+## Execução de 14/12/2026
+
+Skip link mantém rota; aliases de equipe normalizados; Visitante/Perfil local como padrão; testes de preferências e foco.
+
+22 testes backend, 30 frontend antes de restaurar também a regressão existente de colapso, 2 hosting; build passou.
+
+Comparações já possuíam regressões para URL, duplicatas, troca e falta de pontos. Homologação física e comparação com fonte ao vivo continuam pendentes.
+
+Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.
