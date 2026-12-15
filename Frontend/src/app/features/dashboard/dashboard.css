@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 .leader-card {
-  border-bottom: 3px solid var(--team-color, #6f839a);
+  border-bottom: 3px solid var(--team-color, var(--ds-tone-011));
 }
 .leader-name {
   display: block;
@@ -31,7 +31,7 @@
   text-underline-offset: 4px;
 }
 .leader-team {
-  color: #b3c5d9;
+  color: var(--ds-tone-012);
   font-size: 0.8rem;
   margin-top: 7px;
   position: relative;
@@ -47,7 +47,7 @@
 }
 .leader-points small {
   font-size: 0.75rem;
-  color: #a9b9cc;
+  color: var(--ds-tone-013);
 }
 .leader-card img {
   position: absolute;
@@ -68,7 +68,7 @@
 .dashboard-countdown {
   font: 700 1.3rem var(--font-mono);
   margin-top: 24px;
-  color: #d3e0ef;
+  color: var(--ds-tone-014);
   overflow-wrap: anywhere;
 }
 .next-race-card .leader-name {
@@ -92,13 +92,13 @@
 .dashboard-table th,
 .dashboard-table td {
   padding: 15px 10px;
-  border-bottom: 1px solid #ffffff10;
+  border-bottom: 1px solid var(--ds-tone-015);
   text-align: left;
   white-space: nowrap;
 }
 .dashboard-table thead th {
   font-weight: 500;
-  color: #a4b8cd;
+  color: var(--ds-tone-016);
   font-size: 0.75rem;
 }
 .dashboard-table th:last-child,

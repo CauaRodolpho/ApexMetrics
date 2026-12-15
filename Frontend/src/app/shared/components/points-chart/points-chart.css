@@ -9,7 +9,7 @@
   flex-wrap: wrap;
   margin-bottom: 16px;
   font-size: 0.8rem;
-  color: #d2deec;
+  color: var(--ds-tone-109);
 }
 .chart-legend span {
   display: flex;
@@ -30,24 +30,24 @@
 svg {
   width: 100%;
   height: auto;
-  background: #10182288;
+  background: var(--ds-tone-110);
   border-radius: 8px;
   overflow: visible;
 }
 svg text {
-  fill: #bac9da;
+  fill: var(--ds-tone-111);
   font:
     14px 'Titillium Web',
     sans-serif;
 }
 .chart-grid {
-  stroke: #58677566;
+  stroke: var(--ds-tone-112);
   stroke-width: 1;
 }
 .chart-data {
   margin-top: 16px;
   font-size: 0.8rem;
-  color: #b6d0e4;
+  color: var(--ds-tone-113);
 }
 summary {
   cursor: pointer;
@@ -69,7 +69,7 @@ caption {
 th,
 td {
   padding: 10px 12px;
-  border-bottom: 1px solid #475568;
+  border-bottom: 1px solid var(--ds-tone-114);
   text-align: right;
   white-space: nowrap;
 }
@@ -78,7 +78,7 @@ th:first-child {
 }
 summary:focus-visible,
 .chart-plot:focus-visible {
-  outline: 2px solid #42d9d0;
+  outline: 2px solid var(--ds-focus);
   outline-offset: 3px;
 }
 @media (max-width: 767px) {
@@ -88,7 +88,7 @@ summary:focus-visible,
   .chart-hint {
     display: block;
     margin-top: 8px;
-    color: #bac9da;
+    color: var(--ds-tone-111);
     font-size: 0.8rem;
   }
 }
@@ -99,7 +99,7 @@ summary:focus-visible,
   .chart-hint {
     display: block;
     margin-top: 8px;
-    color: #bac9da;
+    color: var(--ds-tone-111);
     font-size: 0.8rem;
   }
 }

@@ -15,7 +15,7 @@
   display: grid;
   gap: 10px;
   font-size: 0.95rem;
-  color: #d6e2ef;
+  color: var(--ds-tone-073);
 }
 .settings-fields input:not([type='range']):not([type='checkbox']),
 .settings-fields select {
@@ -23,10 +23,10 @@
   min-width: 0;
   min-height: 46px;
   padding: 10px 12px;
-  border: 1px solid #5d6f84;
+  border: 1px solid var(--ds-tone-074);
   border-radius: 8px;
-  color: #f2f5fa;
-  background: #141e2a;
+  color: var(--ds-tone-001);
+  background: var(--ds-tone-075);
   font-size: 0.9rem;
 }
 @container workspace (max-width: 700px) {
@@ -39,7 +39,7 @@
 }
 .settings-fields input[type='range'] {
   width: 100%;
-  accent-color: #e34236;
+  accent-color: var(--ds-tone-076);
   min-height: 32px;
 }
 .settings-fields .settings-check {
@@ -51,30 +51,30 @@
 .settings-check input {
   width: 24px;
   height: 24px;
-  accent-color: #e34236;
+  accent-color: var(--ds-tone-076);
 }
 .settings-secondary,
 .settings-primary {
   padding: 12px 18px;
-  border: 1px solid #5d6f84;
+  border: 1px solid var(--ds-tone-074);
   border-radius: 8px;
   min-height: 44px;
   font-size: 0.9rem;
 }
 .settings-secondary {
-  background: #283647;
+  background: var(--ds-tone-077);
 }
 .settings-secondary:hover {
-  background: #34475d;
+  background: var(--ds-tone-078);
 }
 .settings-primary {
-  background: #b92520;
+  background: var(--ds-tone-079);
   color: white;
-  border-color: #e04538;
+  border-color: var(--ds-tone-080);
   font-weight: 700;
 }
 .settings-primary:hover {
-  background: #d73329;
+  background: var(--ds-tone-081);
 }
 .settings-save {
   grid-column: 1 / -1;
@@ -87,22 +87,22 @@
   gap: 20px;
   align-items: center;
   margin-top: 24px;
-  border-top: 1px solid #4c607588;
+  border-top: 1px solid var(--ds-tone-082);
   padding-top: 20px;
 }
 .settings-actions p {
-  color: #82d9b4;
+  color: var(--ds-tone-083);
   font-size: 0.9rem;
 }
 .settings-actions p.save-error {
-  color: #ffaea4;
+  color: var(--ds-tone-084);
 }
 .connection-status {
   padding: 14px;
-  border: 1px solid #586b7f;
+  border: 1px solid var(--ds-tone-085);
   border-radius: 8px;
-  background: #152b2f;
-  color: #bce8d7;
+  background: var(--ds-tone-086);
+  color: var(--ds-tone-087);
 }
 @media (max-width: 767px) {
   .settings-layout {

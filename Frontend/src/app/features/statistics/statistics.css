@@ -19,13 +19,13 @@
 .chart-tabs button {
   min-height: 42px !important;
   padding: 8px 18px;
-  border: 1px solid #56667b;
+  border: 1px solid var(--ds-tone-103);
   border-radius: 7px;
   font-size: 0.85rem;
 }
 .chart-tabs button[aria-pressed='true'] {
-  background: #7c242c !important;
-  border-color: #e3483f;
+  background: var(--ds-tone-104) !important;
+  border-color: var(--ds-tone-105);
 }
 .metric-name {
   font-size: 1.1rem;
@@ -39,7 +39,7 @@
   margin: 8px 0;
 }
 .metric-value small {
-  color: #8fa6bd;
+  color: var(--ds-tone-106);
   font-size: 1.5rem;
 }
 .metric-time {
@@ -53,7 +53,7 @@
 }
 .teammate-group h3 {
   font-size: 0.8rem;
-  color: #b6c8db;
+  color: var(--ds-tone-107);
   margin-bottom: 16px;
   text-transform: uppercase;
 }
@@ -62,7 +62,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-block: 12px;
-  border-bottom: 1px solid #52657955;
+  border-bottom: 1px solid var(--ds-tone-108);
   font-size: 0.85rem;
 }
 .podium-row:last-of-type {

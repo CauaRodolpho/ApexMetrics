@@ -15,5 +15,5 @@ span {
   font:
     700 0.85rem 'JetBrains Mono',
     monospace;
-  color: #d0dae5;
+  color: var(--ds-tone-115);
 }

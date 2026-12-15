@@ -10,7 +10,7 @@
   margin-top: 8px;
 }
 .eyebrow {
-  color: #a5b4c6;
+  color: var(--ds-tone-116);
   font:
     500 0.75rem 'JetBrains Mono',
     monospace;
@@ -31,12 +31,12 @@
 .paddock-panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #46526188;
+  border: 1px solid var(--ds-tone-117);
   border-radius: 12px;
-  background: linear-gradient(130deg, #24343d, #1b2029 55%, #191c24);
+  background: linear-gradient(130deg, var(--ds-tone-118), var(--ds-tone-119) 55%, var(--ds-tone-120));
   box-shadow:
-    inset 0 1px #ffffff0a,
-    0 12px 30px #0002;
+    inset 0 1px var(--ds-tone-121),
+    0 12px 30px var(--ds-tone-122);
 }
 .panel-heading {
   padding: 22px 22px 18px;
@@ -48,14 +48,14 @@
 }
 .panel-heading h2,
 .panel-heading h3 {
-  color: #f1f5f9;
+  color: var(--ds-tone-047);
   font-size: 1rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.035em;
 }
 .panel-heading span {
-  color: #9facbd;
+  color: var(--ds-tone-123);
   font-size: 0.75rem;
 }
 .standings-list {
@@ -63,7 +63,7 @@
   overflow-y: auto;
   padding: 0 12px 12px;
   scrollbar-width: thin;
-  scrollbar-color: #536171 transparent;
+  scrollbar-color: var(--ds-tone-124) transparent;
 }
 .standing-entry {
   display: grid;
@@ -75,27 +75,27 @@
   min-height: 130px;
   padding: 16px 14px;
   margin-bottom: 10px;
-  border: 1px solid #465261;
+  border: 1px solid var(--ds-border);
   border-radius: 10px;
-  background: linear-gradient(110deg, #343d4988, #20242e);
+  background: linear-gradient(110deg, var(--ds-tone-060), var(--ds-tone-061));
   transition:
     border-color 0.18s,
     background-color 0.18s;
 }
 .standing-entry[aria-pressed='true'] {
-  border-color: #e74338;
-  background: linear-gradient(115deg, #79232b99, #2c222b);
-  box-shadow: inset 3px 0 #ef3b30;
+  border-color: var(--ds-tone-064);
+  background: linear-gradient(115deg, var(--ds-tone-125), var(--ds-tone-126));
+  box-shadow: inset 3px 0 var(--ds-tone-065);
 }
 .standing-entry:hover {
-  border-color: #9eacba;
+  border-color: var(--ds-tone-067);
 }
 .standing-position {
   font:
     900 1.5rem 'Titillium Web',
     sans-serif;
   align-self: start;
-  color: #edf2f9;
+  color: var(--ds-tone-127);
 }
 .standing-entry app-team-logo {
   width: 68px;
@@ -104,13 +104,13 @@
 .standing-name {
   font-size: clamp(0.95rem, 1.05vw, 1.2rem);
   line-height: 1.2;
-  color: #fff;
+  color: var(--ds-tone-128);
   font-weight: 700;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .standing-meta {
-  color: #b3becd;
+  color: var(--ds-tone-129);
   font-size: 0.8rem;
   margin-top: 5px;
 }
@@ -127,18 +127,18 @@
   line-height: 1;
 }
 .standing-score small {
-  color: #acb6c5;
+  color: var(--ds-tone-130);
   font-size: 0.65rem;
   margin-left: 4px;
 }
 .standing-score span {
   font-size: 0.7rem;
-  color: #82d4b0;
+  color: var(--ds-tone-131);
 }
 .carbon-panel {
   background:
-    radial-gradient(ellipse at 35% 35%, #25425c88, transparent 65%),
-    repeating-linear-gradient(132deg, #ffffff06 0 3px, #0001 3px 9px), #11151d;
+    radial-gradient(ellipse at 35% 35%, var(--ds-tone-132), transparent 65%),
+    repeating-linear-gradient(132deg, var(--ds-tone-133) 0 3px, var(--ds-tone-134) 3px 9px), var(--ds-tone-135);
 }
 .profile-name {
   padding: 0 24px;
@@ -155,14 +155,14 @@
   align-items: center;
   padding: 0 24px;
   margin-top: 12px;
-  color: #b6c4d4;
+  color: var(--ds-tone-136);
   font-size: 0.8rem;
 }
 .profile-kicker i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--team-color, #e10600);
+  background: var(--team-color, var(--ds-brand-red));
 }
 .stat-tiles {
   display: grid;
@@ -174,7 +174,7 @@
   text-align: center;
 }
 .stat-tile dt {
-  color: #b2bdcd;
+  color: var(--ds-tone-137);
   text-transform: uppercase;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -197,16 +197,16 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid #ffffff0c;
+  border-bottom: 1px solid var(--ds-tone-138);
   padding-bottom: 12px;
   font-size: 0.9rem;
 }
 .detail-list dt {
-  color: #adbacb;
+  color: var(--ds-tone-139);
 }
 .detail-list dd {
   text-align: right;
-  color: #f2f5fa;
+  color: var(--ds-tone-001);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -230,46 +230,46 @@
 }
 .comparison-track {
   height: 8px;
-  background: #46505e;
+  background: var(--ds-tone-140);
   border-radius: 6px;
   overflow: hidden;
 }
 .comparison-track > span {
   height: 100%;
   display: block;
-  background: var(--team-color, #00d2be);
+  background: var(--team-color, var(--ds-tone-141));
   border-radius: inherit;
 }
 .source-note {
   font-size: 0.72rem;
-  color: #a3b2c5;
+  color: var(--ds-tone-142);
   line-height: 1.6;
 }
 .empty-panel {
   padding: 28px;
-  color: #b9c6d6;
+  color: var(--ds-tone-143);
   line-height: 1.6;
 }
 .paddock-search {
-  border: 1px solid #465261;
+  border: 1px solid var(--ds-border);
   padding: 12px 16px;
-  background: #151b25;
+  background: var(--ds-tone-144);
   border-radius: 8px;
   width: min(100%, 280px);
-  color: #fff;
+  color: var(--ds-tone-128);
   font-size: 0.85rem;
 }
 .paddock-footer {
   margin-top: 26px;
   padding-top: 16px;
-  border-top: 1px solid #ffffff12;
-  color: #8fa2b7;
+  border-top: 1px solid var(--ds-tone-145);
+  color: var(--ds-tone-146);
   font-size: 0.7rem;
 }
 .portrait-fallback {
   display: grid;
   place-items: center;
-  color: #acbdcf;
+  color: var(--ds-tone-147);
   font-size: 3rem;
   font-weight: 900;
   width: 100%;

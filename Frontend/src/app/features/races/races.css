@@ -6,12 +6,12 @@
   padding: 20px 14px;
   margin-bottom: 10px;
   text-align: left;
-  border: 1px solid #465261;
+  border: 1px solid var(--ds-border);
   border-radius: 10px;
-  background: linear-gradient(110deg, #343d4988, #20242e);
+  background: linear-gradient(110deg, var(--ds-tone-060), var(--ds-tone-061));
 }
 .race-entry > b {
-  color: #dce5ef;
+  color: var(--ds-tone-062);
   font: 700 1.4rem var(--font-mono);
 }
 .race-entry h3 {
@@ -22,7 +22,7 @@
 }
 .race-entry p {
   font-size: 0.8rem;
-  color: #b6c4d3;
+  color: var(--ds-tone-063);
   margin-top: 4px;
 }
 .race-entry-meta {
@@ -31,15 +31,15 @@
   gap: 10px;
   margin-top: 14px;
   font-size: 0.75rem;
-  color: #b6c4d3;
+  color: var(--ds-tone-063);
 }
 .race-entry[aria-pressed='true'] {
-  border-color: #e74338;
-  box-shadow: inset 3px 0 #ef3b30;
-  background: #6e252b77;
+  border-color: var(--ds-tone-064);
+  box-shadow: inset 3px 0 var(--ds-tone-065);
+  background: var(--ds-tone-066);
 }
 .race-entry:hover {
-  border-color: #9eacba;
+  border-color: var(--ds-tone-067);
 }
 .circuit-map {
   min-height: 360px;
@@ -59,7 +59,7 @@
   font-weight: 700;
 }
 .source-link {
-  color: #82d9d3;
+  color: var(--ds-tone-068);
   font-size: 0.8rem;
   display: inline-block;
   margin-top: 18px;
@@ -68,7 +68,7 @@
 }
 .race-countdown {
   font: 700 1.65rem var(--font-mono);
-  color: #f5f7fa;
+  color: var(--ds-tone-069);
   margin-bottom: 14px;
   overflow-wrap: anywhere;
 }
@@ -80,13 +80,13 @@
   display: grid;
   gap: 6px;
   padding: 14px;
-  background: #111b2588;
-  border: 1px solid #414e5b;
+  background: var(--ds-tone-070);
+  border: 1px solid var(--ds-tone-071);
   border-radius: 8px;
   font-size: 0.9rem;
 }
 .weekend-sessions time {
-  color: #b9c8db;
+  color: var(--ds-tone-072);
   font-size: 0.8rem;
 }
 .schedule-zone {

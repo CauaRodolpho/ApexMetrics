@@ -19,22 +19,22 @@
 .swap-drivers {
   min-height: 46px;
   padding: 10px 16px;
-  border: 1px solid #617186;
+  border: 1px solid var(--ds-tone-088);
   border-radius: 8px;
-  background: #18232f;
-  color: #e6edf5;
+  background: var(--ds-tone-089);
+  color: var(--ds-tone-090);
   font-size: 0.9rem;
 }
 
 .analytics-tabs button[aria-pressed='true'] {
-  border-color: #e15d54;
-  background: #6d252b;
+  border-color: var(--ds-tone-091);
+  background: var(--ds-tone-092);
   color: white;
 }
 
 .analytics-tabs button:hover,
 .swap-drivers:hover {
-  border-color: #b3c3d4;
+  border-color: var(--ds-tone-093);
 }
 
 .driver-selectors {
@@ -49,7 +49,7 @@
   display: grid;
   gap: 10px;
   min-width: 0;
-  color: #c4d3e4;
+  color: var(--ds-tone-094);
   font-size: 0.9rem;
 }
 
@@ -58,10 +58,10 @@
   min-width: 0;
   min-height: 48px;
   padding: 10px 12px;
-  border: 1px solid #617186;
+  border: 1px solid var(--ds-tone-088);
   border-radius: 8px;
-  background: #111c27;
-  color: #f1f5fa;
+  background: var(--ds-tone-095);
+  color: var(--ds-tone-096);
   font-size: 1rem;
 }
 
@@ -80,13 +80,13 @@
 .analysis-table caption {
   text-align: left;
   margin-bottom: 14px;
-  color: #bfcede;
+  color: var(--ds-tone-097);
 }
 
 .analysis-table th,
 .analysis-table td {
   padding: 16px 12px;
-  border-bottom: 1px solid #46566a;
+  border-bottom: 1px solid var(--ds-tone-098);
   text-align: right;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .analysis-table thead {
-  background: #121d28;
+  background: var(--ds-tone-099);
 }
 
 .analysis-table thead th {
@@ -104,7 +104,7 @@
 }
 
 .analysis-table tbody th {
-  color: #bfcede;
+  color: var(--ds-tone-097);
   font-weight: 500;
 }
 
@@ -113,18 +113,18 @@
   width: 10px;
   height: 10px;
   margin-right: 8px;
-  border: 1px solid #ffffff66;
+  border: 1px solid var(--ds-tone-100);
   border-radius: 50%;
 }
 
 .comparison-gap {
   margin-top: 18px;
-  color: #c4d3e4;
+  color: var(--ds-tone-094);
   font-size: 0.95rem;
 }
 
 .comparison-gap strong {
-  color: #f1f5fa;
+  color: var(--ds-tone-096);
 }
 
 .analysis-chart-title {
@@ -140,12 +140,12 @@
 
 .share-note {
   padding-top: 16px;
-  border-top: 1px solid #46566a;
+  border-top: 1px solid var(--ds-tone-098);
 }
 
 .analytics-empty {
   padding-block: 20px;
-  color: #c4d3e4;
+  color: var(--ds-tone-094);
   line-height: 1.7;
 }
 
@@ -156,7 +156,7 @@
 
 .recent-heading p {
   margin-top: 8px;
-  color: #c4d3e4;
+  color: var(--ds-tone-094);
 }
 
 .recent-rounds {
@@ -177,7 +177,7 @@
 
 .recent-position {
   min-width: 28px;
-  color: #b6c6d8;
+  color: var(--ds-tone-101);
   font: 700 1rem var(--font-mono);
 }
 
@@ -208,7 +208,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 6px;
-  background: #425063;
+  background: var(--ds-tone-102);
 }
 
 .recent-track span {

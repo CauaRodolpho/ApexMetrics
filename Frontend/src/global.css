@@ -1,13 +1,15 @@
 @import 'tailwindcss';
+@import './app/shared/styles/palette.css';
+
 @import './app/shared/styles/paddock.css';
 
 @theme {
-  --color-f1-canvas: #0b0e14;
-  --color-f1-sidebar: #0e1117;
-  --color-f1-surface: #171e28;
-  --color-f1-elevated: #243041;
-  --color-f1-border: #465261;
-  --color-f1-red: #e10600;
+  --color-f1-canvas: var(--ds-canvas);
+  --color-f1-sidebar: var(--ds-sidebar);
+  --color-f1-surface: var(--ds-surface);
+  --color-f1-elevated: var(--ds-surface-raised);
+  --color-f1-border: var(--ds-border);
+  --color-f1-red: var(--ds-brand-red);
   --font-display: 'Titillium Web', sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -30,11 +32,11 @@ app-root {
 }
 body {
   margin: 0;
-  color: #f2f5fa;
-  background-color: #0b0e14;
+  color: var(--ds-tone-001);
+  background-color: var(--ds-canvas);
   background-image:
-    linear-gradient(to right, #ffffff05 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff05 1px, transparent 1px);
+    linear-gradient(to right, var(--ds-tone-148) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-tone-148) 1px, transparent 1px);
   background-size: 28px 28px;
   font-family: var(--font-sans);
   font-size: 16px;
@@ -57,7 +59,7 @@ button {
   cursor: pointer;
 }
 :is(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid #42d9d0;
+  outline: 2px solid var(--ds-focus);
   outline-offset: 4px;
 }
 button:disabled {
@@ -80,7 +82,7 @@ button:disabled {
   left: 16px;
   z-index: 100;
   padding: 12px;
-  background: #b92520;
+  background: var(--ds-tone-079);
   color: white;
 }
 .skip-link:focus {
@@ -88,7 +90,7 @@ button:disabled {
 }
 .page-content {
   min-width: 0;
-  background: radial-gradient(ellipse at 100% 0, #15313c66, transparent 55%);
+  background: radial-gradient(ellipse at 100% 0, var(--ds-tone-149), transparent 55%);
 }
 .feature-page {
   max-width: 1900px;
@@ -109,7 +111,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 .apex-sidebar {
-  background: linear-gradient(165deg, #1b1d23, #15191f 70%, #1c2b33);
+  background: linear-gradient(165deg, var(--ds-tone-150), var(--ds-tone-151) 70%, var(--ds-tone-152));
 }
 .apex-brand {
   text-align: center;
@@ -120,17 +122,17 @@ button:disabled {
   display: block;
   font: 500 0.6rem var(--font-mono);
   letter-spacing: 0.12em;
-  color: #aabacc;
+  color: var(--ds-tone-153);
   margin-top: 7px;
 }
 .apex-sidebar nav {
   gap: 12px;
 }
 .apex-sidebar a[aria-current='page'] {
-  border: 1px solid #c43a33;
-  background: linear-gradient(110deg, #641e24aa, #351c24);
-  color: #fff;
-  box-shadow: inset 2px 0 #e34236;
+  border: 1px solid var(--ds-tone-154);
+  background: linear-gradient(110deg, var(--ds-tone-155), var(--ds-tone-156));
+  color: var(--ds-tone-128);
+  box-shadow: inset 2px 0 var(--ds-tone-076);
 }
 .apex-sidebar nav a {
   min-height: 52px;
@@ -141,7 +143,7 @@ button:disabled {
 }
 .header-settings {
   font-size: 0.8rem;
-  color: #c3d0df;
+  color: var(--ds-tone-157);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -159,24 +161,24 @@ button:disabled {
   border-radius: 6px;
 }
 .retry-button:hover {
-  background: #ffffff0d;
+  background: var(--ds-tone-158);
 }
 .season-context {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  color: #b1c3d7;
+  color: var(--ds-tone-159);
   font-size: 0.8rem;
   padding: 14px 0;
-  border-top: 1px solid #36414d;
+  border-top: 1px solid var(--ds-tone-160);
 }
 .high-contrast .paddock-panel {
-  border-color: #a6b8cd;
-  background: #0d121a;
+  border-color: var(--ds-tone-161);
+  background: var(--ds-tone-162);
 }
 .high-contrast :is(.source-note, .eyebrow, .standing-meta, .leader-team) {
-  color: #dae5f3;
+  color: var(--ds-tone-163);
 }
 .history-methodology {
   margin-top: 16px;
@@ -192,7 +194,7 @@ button:disabled {
     height: auto;
     width: 100% !important;
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
-    border-top: 1px solid #424b59;
+    border-top: 1px solid var(--ds-tone-164);
   }
   .apex-sidebar > button,
   .apex-sidebar > div > :not(nav),
