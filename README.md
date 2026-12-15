@@ -4,7 +4,7 @@ Explore classificações, equipes, circuitos e evolução do campeonato de Fórm
 
 **Estado:** projeto de portfólio publicado; sem telemetria ao vivo.
 
-[**Aplicação na Vercel**](https://fullstack-formula1.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://fullstack-formula1.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Apresentação de ApexMetrics em dispositivos](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-devices.webp)
 
@@ -170,10 +170,6 @@ Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica for
 - A versão Vercel renderiza as páginas no cliente. Ainda não existe uma suíte completa de testes de ponta a ponta nem uma auditoria formal de acessibilidade.
 - O build possui um aviso de tamanho do CSS da landing, abaixo do limite que impede a compilação.
 
-## Revisão e evolução
-
-A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
-
 ## Minha contribuição e aprendizados
 
 Desenvolvimento de integração Full Stack com catálogo por temporada, clientes de fontes externas, contratos normalizados e análises de resultados. As decisões acima documentam os compromissos da implementação. IA foi utilizada como apoio ao desenvolvimento e à revisão, incluindo testes e integração de APIs.
@@ -181,8 +177,6 @@ Desenvolvimento de integração Full Stack com catálogo por temporada, clientes
 ## Próximos passos
 
 Preservar o fluxo de dados que funcionou e corrigir acessibilidade, preferências e cenários de falha das fontes.
-
-A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Créditos e fontes
 
