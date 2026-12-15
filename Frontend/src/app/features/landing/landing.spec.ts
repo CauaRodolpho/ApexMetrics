@@ -10,7 +10,7 @@ import { Landing } from './landing';
 class PanelDestination {}
 
 describe('Landing', () => {
-  it('takes visitors into the panel through the main call to action', async () => {
+  it('opens the panel from the header and keeps only GitHub in the hero actions', async () => {
     await TestBed.configureTestingModule({
       imports: [Landing],
       providers: [
@@ -25,8 +25,11 @@ describe('Landing', () => {
     await fixture.whenStable();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const exploreLink = compiled.querySelector<HTMLAnchorElement>('.hero-actions a');
+    const exploreLink = compiled.querySelector<HTMLAnchorElement>('.header-cta');
     expect(exploreLink?.getAttribute('href')).toBe('/dashboard');
+    const heroLinks = compiled.querySelectorAll<HTMLAnchorElement>('.hero-actions a');
+    expect(heroLinks.length).toBe(1);
+    expect(heroLinks[0].textContent).toContain('Ver código no GitHub');
 
     exploreLink?.click();
     await fixture.whenStable();
