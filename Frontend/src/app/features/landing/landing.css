@@ -272,13 +272,6 @@ h2 {
   font: 500 0.75rem var(--font-mono);
 }
 
-.landing-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ds-tone-053);
-}
-
 .feature-card h3 {
   font-size: 1.35rem;
   font-weight: 700;

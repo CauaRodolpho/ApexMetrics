@@ -29,6 +29,8 @@ describe('Landing', () => {
     expect(exploreLink?.getAttribute('href')).toBe('/dashboard');
     const heroLinks = compiled.querySelectorAll<HTMLAnchorElement>('.hero-actions a');
     expect(heroLinks.length).toBe(1);
+    expect(heroLinks[0].href).toBe(fixture.componentInstance.repositoryUrl);
+    expect(compiled.querySelectorAll('a[href^="https://github.com/"]').length).toBe(1);
     expect(heroLinks[0].textContent).toContain('Ver código no GitHub');
 
     exploreLink?.click();
