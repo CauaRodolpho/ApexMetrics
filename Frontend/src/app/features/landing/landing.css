@@ -261,8 +261,13 @@ h2 {
 .landing-footer a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
-  color: var(--ds-tone-053);
+  color: var(--landing-muted);
+}
+.landing-footer a:hover {
+  color: var(--ds-tone-027);
 }
 
 .feature-card h3 {
