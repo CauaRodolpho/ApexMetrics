@@ -1,0 +1,57 @@
+.landing-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 46px;
+  padding: 6px 7px 6px 18px;
+  border: 1px solid var(--ds-tone-028);
+  border-radius: 12px 4px;
+  background: var(--ds-canvas);
+  color: var(--ds-tone-027);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.landing-action span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px 2px;
+  background: var(--ds-brand-red);
+  color: var(--ds-tone-027);
+  font: 600 1.125rem/1 system-ui;
+}
+.landing-action:hover {
+  border-color: var(--ds-tone-033);
+  background: var(--ds-surface);
+}
+.landing-action:active span {
+  background: var(--ds-tone-036);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-action {
+    transition:
+      background-color 160ms,
+      border-color 160ms;
+  }
+  .landing-action span {
+    transition: transform 160ms;
+  }
+  .landing-action:hover span {
+    transform: translateX(2px);
+  }
+}
+@media (max-width: 480px) {
+  .landing-action {
+    gap: 8px;
+    padding: 5px 5px 5px 10px;
+    min-height: 44px;
+    font-size: 0.8rem;
+  }
+  .landing-action span {
+    width: 28px;
+    height: 30px;
+  }
+}

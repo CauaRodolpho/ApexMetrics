@@ -1,3 +1,5 @@
+@import './landing-action.css';
+
 :host {
   display: block;
 }
@@ -65,22 +67,6 @@
   min-height: 44px;
   color: var(--landing-muted);
   font-size: 0.82rem;
-}
-
-.header-cta,
-.secondary-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  min-height: 48px;
-  padding: 12px 20px;
-  border: 1px solid var(--ds-tone-028);
-  border-radius: 6px;
-  background: linear-gradient(145deg, var(--ds-tone-029), var(--ds-tone-030));
-  color: var(--ds-tone-031);
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
 .landing-content {
@@ -307,21 +293,12 @@ h2 {
   outline-offset: 5px;
   border-radius: 4px;
 }
-.landing
-  :is(
-    .feature-card,
-    .product-preview,
-    .header-cta,
-    .secondary-action,
-    .story-link,
-    .project-note a
-  ) {
+.landing :is(.feature-card, .product-preview) {
   transition:
     border-color 180ms ease,
     color 180ms ease;
 }
-.landing-header nav a:hover,
-.story-link:hover {
+.landing-header nav a:hover {
   color: var(--ds-tone-027);
 }
 .feature-card:hover,
@@ -413,11 +390,8 @@ h2 {
     height: 24px;
   }
 
-  .header-cta {
+  .landing-header {
     gap: 8px;
-    min-height: 44px;
-    padding: 10px;
-    font-size: 0.7rem;
   }
 
   .landing-header nav {

@@ -1,3 +1,5 @@
+@import './landing-action.css';
+
 :host {
   display: block;
 }
@@ -16,10 +18,7 @@
   font-size: 0.95rem;
   line-height: 1.8;
 }
-.story-link {
-  gap: 16px;
-  font-size: 0.875rem;
-}
+
 .data-journey {
   list-style: none;
   margin: 0;
@@ -72,19 +71,9 @@
   letter-spacing: 0.1em;
 }
 
-a {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ds-tone-053);
-}
 a:focus-visible {
   outline: 2px solid var(--ds-focus);
   outline-offset: 5px;
-}
-a:hover {
-  color: var(--ds-tone-027);
 }
 :is(h2, h3, p) {
   overflow-wrap: anywhere;
