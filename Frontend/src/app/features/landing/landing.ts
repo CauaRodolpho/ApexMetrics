@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DataStory } from './data-story';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DataStory],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })
