@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-data-story',
@@ -7,6 +7,4 @@ import { RouterLink } from '@angular/router';
   templateUrl: './data-story.html',
   styleUrl: './data-story.css',
 })
-export class DataStory {
-  readonly repositoryUrl = input.required<string>();
-}
+export class DataStory {}
