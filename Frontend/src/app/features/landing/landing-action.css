@@ -4,10 +4,11 @@
   justify-content: center;
   gap: 12px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 9px 19px;
+  border: 1px solid var(--ds-tone-028);
   border-radius: 999px;
-  background: var(--ds-tone-027);
-  color: var(--ds-canvas);
+  background: var(--ds-tone-015);
+  color: var(--ds-tone-014);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
@@ -17,20 +18,22 @@
   font: 500 1.125rem/1 system-ui;
 }
 .landing-action:hover {
-  background: var(--ds-tone-036);
+  background: var(--ds-tone-037);
+  border-color: var(--ds-tone-033);
   color: var(--ds-tone-027);
 }
 @media (prefers-reduced-motion: no-preference) {
   .landing-action {
     transition:
       background-color 160ms,
+      border-color 160ms,
       color 160ms;
   }
 }
 @media (max-width: 480px) {
   .landing-action {
     gap: 6px;
-    padding-inline: 12px;
+    padding-inline: 11px;
     font-size: 0.8125rem;
   }
 }
