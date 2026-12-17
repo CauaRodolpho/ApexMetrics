@@ -154,65 +154,82 @@
     </section>
 
     <section
-      class="engineering"
-      aria-labelledby="engineering-title"
+      class="data-story"
+      aria-labelledby="data-story-title"
     >
-      <div>
-        <p class="section-label">POR TRÁS DO PAINEL</p>
-        <h2 id="engineering-title">Paixão pelo esporte.<br />Cuidado com a engenharia.</h2>
+      <div class="data-story-intro">
+        <p class="section-label">DA PISTA AO PAINEL</p>
+        <h2 id="data-story-title">O resultado é só<br />o ponto de partida.</h2>
         <p>
-          Um projeto full stack de Cauã Rodolpho. Da integração das fontes à experiência no celular,
-          cada camada tem uma responsabilidade clara.
+          Entenda o que muda a cada etapa. Explore os resultados, compare pilotos e acompanhe a
+          disputa com contexto.
+        </p>
+        <a
+          class="story-link"
+          routerLink="/statistics"
+          >Descobrir as estatísticas <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <ol
+        class="data-journey"
+        aria-label="Como os dados chegam ao painel"
+      >
+        <li>
+          <span
+            class="journey-step"
+            aria-hidden="true"
+            >01</span
+          >
+          <div>
+            <h3>Direto dos resultados</h3>
+            <p>Classificações e resultados de GPs e sprints vêm de Jolpica F1 e OpenF1.</p>
+            <span class="journey-caption">AS FONTES</span>
+          </div>
+        </li>
+        <li>
+          <span
+            class="journey-step"
+            aria-hidden="true"
+            >02</span
+          >
+          <div>
+            <h3>Uma temporada conectada</h3>
+            <p>
+              A API organiza as informações para relacionar pilotos, equipes e etapas em uma mesma
+              experiência.
+            </p>
+            <span class="journey-caption">O CONTEXTO</span>
+          </div>
+        </li>
+        <li>
+          <span
+            class="journey-step"
+            aria-hidden="true"
+            >03</span
+          >
+          <div>
+            <h3>Compare. Explore. Entenda.</h3>
+            <p>
+              Gráficos e tabelas ajudam a ler a evolução dos pontos e as diferenças entre os
+              pilotos.
+            </p>
+            <span class="journey-caption">A SUA ANÁLISE</span>
+          </div>
+        </li>
+      </ol>
+      <div class="project-note">
+        <p>
+          <strong>Um projeto de Cauã Rodolpho.</strong> Angular, TypeScript e Node.js conectam os
+          dados à interface.
         </p>
         <a
           [href]="repositoryUrl"
           target="_blank"
           rel="noopener noreferrer"
-          >Conhecer a arquitetura no GitHub <span aria-hidden="true">↗</span></a
+          >Ver o projeto no GitHub <span aria-hidden="true">↗</span></a
         >
+        <small>Dados sujeitos à disponibilidade das fontes. Sem telemetria ao vivo.</small>
       </div>
-      <dl class="tech-grid">
-        <div>
-          <dt>
-            <span
-              class="tech-icon angular"
-              aria-hidden="true"
-              >A</span
-            >Angular
-          </dt>
-          <dd>Componentes, Signals e rotas sob demanda.</dd>
-        </div>
-        <div>
-          <dt>
-            <span
-              class="tech-icon node"
-              aria-hidden="true"
-              >JS</span
-            >Node.js + Express
-          </dt>
-          <dd>API, normalização de dados e cache em memória.</dd>
-        </div>
-        <div>
-          <dt>
-            <span
-              class="tech-icon typescript"
-              aria-hidden="true"
-              >TS</span
-            >TypeScript
-          </dt>
-          <dd>Contratos tipados entre interface e backend.</dd>
-        </div>
-        <div>
-          <dt>
-            <span
-              class="tech-icon quality"
-              aria-hidden="true"
-              >✓</span
-            >Qualidade
-          </dt>
-          <dd>Testes automatizados, Prettier e integração contínua.</dd>
-        </div>
-      </dl>
     </section>
 
     <section

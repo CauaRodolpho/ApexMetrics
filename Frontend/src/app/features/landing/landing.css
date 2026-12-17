@@ -290,7 +290,8 @@ h2 {
   font: 500 0.75rem var(--font-mono);
 }
 
-.engineering a,
+.story-link,
+.project-note a,
 .landing-footer a {
   display: inline-flex;
   align-items: center;
@@ -321,50 +322,132 @@ h2 {
   font-weight: 600;
 }
 
-.engineering {
+.data-story {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 64px;
-  padding-block: 64px;
+  align-items: start;
+  gap: 48px 80px;
+  padding-block: clamp(48px, 6vw, 88px);
   border-top: 1px solid var(--landing-border);
   border-bottom: 1px solid var(--landing-border);
 }
-
-.engineering > div > p:not(.section-label) {
-  max-width: 500px;
-  margin-top: 20px;
+.data-story-intro > p:not(.section-label) {
+  max-width: 44ch;
+  margin: 24px 0 16px;
   color: var(--landing-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.8;
 }
-
-.tech-grid {
+.story-link {
+  gap: 16px;
+  font-size: 0.875rem;
+}
+.data-journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.data-journey li {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: 32px;
 }
-
-.tech-grid > div {
-  padding: 20px;
-  border: 1px solid var(--landing-border);
-  border-radius: 8px;
-  background: var(--ds-tone-054);
+.data-journey li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 42px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--landing-border);
 }
-
-.tech-grid dt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
+.data-journey li:last-child {
+  padding-bottom: 0;
 }
-
-.tech-grid dd {
-  margin-top: 12px;
+.journey-step {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-bottom: 2px solid var(--ds-tone-033);
+  color: var(--ds-tone-032);
+  font: 500 0.8rem var(--font-mono);
+}
+.data-journey h3 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  margin: 3px 0 8px;
+}
+.data-journey p {
+  max-width: 46ch;
   color: var(--landing-muted);
-  font-size: 0.76rem;
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.journey-caption {
+  display: block;
+  margin-top: 12px;
+  color: var(--ds-tone-043);
+  font: 500 0.6875rem var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.project-note {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--landing-border);
+}
+.project-note p {
+  color: var(--landing-muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  max-width: 62ch;
+}
+.project-note strong {
+  color: var(--ds-tone-027);
+  font-weight: 500;
+}
+.project-note a {
+  gap: 12px;
+  font-size: 0.8125rem;
+}
+.project-note small {
+  grid-column: 1 / -1;
+  color: var(--ds-tone-039);
+  font-size: 0.75rem;
   line-height: 1.7;
+}
+.landing a:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.landing
+  :is(
+    .feature-card,
+    .product-preview,
+    .header-cta,
+    .secondary-action,
+    .story-link,
+    .project-note a
+  ) {
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.landing-header nav a:hover,
+.story-link:hover,
+.project-note a:hover {
+  color: var(--ds-tone-027);
+}
+.feature-card:hover,
+.product-preview:hover {
+  border-color: var(--ds-tone-033);
 }
 
 .final-cta {
@@ -449,10 +532,13 @@ h2 {
     height: 170px;
   }
 
-  .engineering {
+  .data-story {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 36px;
     padding-block: 48px;
+  }
+  .project-note {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .final-cta {
@@ -532,8 +618,8 @@ h2 {
     padding: 20px;
   }
 
-  .tech-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .data-journey li {
+    gap: 14px;
   }
 
   .final-cta {
@@ -551,6 +637,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .landing a {
+    transition: none;
     transform: none;
   }
 }
