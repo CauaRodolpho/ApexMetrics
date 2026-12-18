@@ -14,7 +14,9 @@ Reúne dados esportivos em uma interface de consulta, com normalização das res
 
 ## Demonstração
 
-**[Acessar o projeto na Vercel](https://fullstack-formula1.vercel.app/)** · [Explorar o painel](https://fullstack-formula1.vercel.app/dashboard)
+1. [Abra o painel](https://fullstack-formula1.vercel.app/dashboard) e veja quem lidera a temporada.
+2. Em [Estatísticas](https://fullstack-formula1.vercel.app/statistics), escolha dois pilotos e compare a evolução dos pontos.
+3. Copie o endereço da página para compartilhar o duelo com os mesmos pilotos selecionados.
 
 ## Funcionalidades
 
@@ -176,7 +178,22 @@ Desenvolvimento de integração Full Stack com catálogo por temporada, clientes
 
 ## Próximos passos
 
-Preservar o fluxo de dados que funcionou e corrigir acessibilidade, preferências e cenários de falha das fontes.
+A prioridade é melhorar a navegação por teclado, a persistência das preferências e a recuperação quando uma fonte de dados falha.
+
+### Painéis em estudo
+
+A primeira proposta é uma **Central de Corrida** para acompanhar como cada piloto saiu da posição de largada e chegou ao resultado final. O primeiro passo será verificar a cobertura dos dados por volta em GPs já encerrados. Uma mudança de posição pode resultar de uma parada ou abandono, por isso o painel deverá distinguir essas situações de uma ultrapassagem confirmada.
+
+| Painel      | Pergunta que a análise deve responder                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| Performance | Qual piloto manteve o ritmo mais regular em voltas comparáveis?                                 |
+| Estratégias | Como a escolha de pneus e o momento das paradas afetaram a posição na pista?                    |
+| Campeonato  | Como ficaria a classificação em diferentes cenários de chegada?                                 |
+| Circuitos   | Como os resultados de um piloto variaram no mesmo circuito ao longo dos anos?                   |
+| Telemetria  | Em quais trechos de uma volta registrada os pilotos aceleraram ou frearam em pontos diferentes? |
+| Histórico   | Como o desempenho de uma equipe mudou de uma temporada para outra?                              |
+
+Esses painéis ainda não estão disponíveis. A implementação depende da cobertura histórica e dos limites de consulta das fontes. A proposta de telemetria usa sessões encerradas.
 
 ## Créditos e fontes
 
