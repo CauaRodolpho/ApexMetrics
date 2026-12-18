@@ -44,7 +44,43 @@ Reúne dados esportivos em uma interface de consulta, com normalização das res
 
 Jolpica e OpenF1 são fontes independentes, não APIs oficiais da Formula 1. Imagens dos carros, logos e traçados são arquivos estáticos; nossa API fornece suas URLs. Os gráficos são calculados a partir dos resultados recebidos.
 
-## Decisões técnicas
+## Arquitetura
+
+```mermaid
+flowchart LR
+    Angular[Frontend Angular] -->|HTTP /api/v1| Backend[Backend Node e Express]
+    Backend --> Catalogo[Catálogo próprio por temporada]
+    Backend --> Jolpica[Jolpica: classificações e resultados]
+    Backend --> OpenF1[OpenF1: fotos dos pilotos]
+    Catalogo --> Assets[URLs de imagens estáticas]
+```
+
+O Angular conversa com nosso backend. Controllers cuidam de HTTP; services concentram regras e integrações; clientes separados consultam os provedores. O frontend recebe contratos normalizados, em vez de depender diretamente dos formatos externos.
+
+<details><summary>Estrutura do front-end e do back-end</summary>
+
+```text
+Frontend/src/app/
+  features/           Páginas e interações por funcionalidade
+  core/models/        Contratos usados pelo frontend
+  core/services/      HTTP, estado compartilhado e preferências
+  shared/             Componentes e estilos reutilizáveis
+Backend/src/
+  routes/             URLs da API
+  controllers/        Entrada, validação de parâmetros e resposta HTTP
+  services/           Domínio, clientes externos, validadores e cache
+  config/seasons/     Cadastros editoriais por temporada
+  types/              Contratos do backend e das fontes externas
+api/                  Entrada da função Node na Vercel
+hosting/              Testes do pacote Vercel
+docs/                 Guias e capturas do projeto
+```
+
+Consulte os [endpoints e exemplos da API](docs/API.md).
+
+</details>
+
+<details><summary>Como são calculadas as comparações e tratadas as falhas das fontes</summary>
 
 ### Análises de pilotos
 
@@ -66,37 +102,7 @@ A seleção pode ser compartilhada pela URL: `/statistics?analysis=comparison&dr
 
 O deploy está definido em `vercel.json`, com importação pela raiz do repositório. Veja o [guia de publicação na Vercel](docs/DEPLOY_VERCEL.md).
 
-## Arquitetura
-
-```mermaid
-flowchart LR
-    Angular[Frontend Angular] -->|HTTP /api/v1| Backend[Backend Node e Express]
-    Backend --> Catalogo[Catálogo próprio por temporada]
-    Backend --> Jolpica[Jolpica: classificações e resultados]
-    Backend --> OpenF1[OpenF1: fotos dos pilotos]
-    Catalogo --> Assets[URLs de imagens estáticas]
-```
-
-O Angular conversa com nosso backend. Controllers cuidam de HTTP; services concentram regras e integrações; clientes separados consultam os provedores. O frontend recebe contratos normalizados, em vez de depender diretamente dos formatos externos.
-
-```text
-Frontend/src/app/
-  features/           Páginas e interações por funcionalidade
-  core/models/        Contratos usados pelo frontend
-  core/services/      HTTP, estado compartilhado e preferências
-  shared/             Componentes e estilos reutilizáveis
-Backend/src/
-  routes/             URLs da API
-  controllers/        Entrada, validação de parâmetros e resposta HTTP
-  services/           Domínio, clientes externos, validadores e cache
-  config/seasons/     Cadastros editoriais por temporada
-  types/              Contratos do backend e das fontes externas
-api/                  Entrada da função Node na Vercel
-hosting/              Testes do pacote Vercel
-docs/                 Guias e capturas do projeto
-```
-
-Consulte os [endpoints e exemplos da API](docs/API.md).
+</details>
 
 ## Executar localmente
 
@@ -141,7 +147,7 @@ npm run dev
 
 Não é necessária chave de API para as consultas utilizadas. Arquivos `.env` não devem ser enviados ao Git. Se mudar a porta local da API, ajuste também `Frontend/proxy.conf.json`.
 
-## Validação
+## Validação e limites
 
 Execute os comandos abaixo a partir da raiz:
 
@@ -162,7 +168,7 @@ npm run format:check
 
 Para aplicar a formatação, use `npm run format`. O GitHub Actions verifica formatação, builds e testes. Os testes cobrem, entre outros casos, respostas externas inválidas, falhas parciais, concorrência, pontos das sprints e seleção do catálogo por temporada. Eles não substituem a revisão no navegador ou a verificação em produção.
 
-## Limites atuais
+### Limites atuais
 
 - A atualização e a disponibilidade dos dados dependem das fontes externas. Não há transmissão nem telemetria ao vivo.
 - O cache é em memória por instância: pode desaparecer em reinícios e não é compartilhado entre instâncias da Vercel.
@@ -197,19 +203,13 @@ Esses painéis ainda não estão disponíveis. A implementação depende da cobe
 
 ## Créditos e fontes
 
-Desenvolvido por **Cauã Rodolpho**.
-
-Ferramentas de IA foram utilizadas como apoio ao desenvolvimento e à revisão de soluções, incluindo testes e integração de APIs.
-
-- [Perfil no GitHub](https://github.com/CauaRodolpho)
-- [Código-fonte](https://github.com/CauaRodolpho/FullStack-Formula1)
 - [Sugestões e problemas](https://github.com/CauaRodolpho/FullStack-Formula1/issues)
 
 Dados fornecidos por [Jolpica F1](https://github.com/jolpica/jolpica-f1) e [OpenF1](https://openf1.org/). As fontes das imagens e dos traçados estão registradas em [ASSETS.md](ASSETS.md) e nos manifests de `Frontend/public`.
 
 Projeto independente de portfólio, sem afiliação à Formula 1, equipes ou pilotos. Marcas e imagens pertencem aos respectivos titulares; a indicação de origem não concede uma licença de redistribuição.
 
-## Capturas complementares
+## Galeria
 
 ### Notebook
 
@@ -223,10 +223,10 @@ Projeto independente de portfólio, sem afiliação à Formula 1, equipes ou pil
 
 ![Celular](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/4k/apexmetrics-phone.webp)
 
-## Autor e uso
+## Autor e contato
 
 **Cauã Rodolpho** · Desenvolvedor Front-End
 
-[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [E-mail](mailto:cauarodolpho@gmail.com)
 
 Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
